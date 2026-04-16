@@ -1,0 +1,26 @@
+{
+  "accessKeyId": "xxxxxxxxx",
+  "accessKeySecret": "xxxxxxxxx",
+  "regionId": "cn-hangzhou",
+
+  "domainName": "linuxx.asia",
+  "rr": "www",
+  "type": "A",
+
+  "interval": "10m",
+  "stateFile": "/var/lib/dns-updater/last_ip.txt",
+
+  "email": {
+    "enabled": false,
+    "host": "smtp.qq.com",
+    "port": 587,
+    "username": "user@example.com",
+    "password": "xxxxxxxxx",
+    "from": "user@example.com",
+    "to": ["you@example.com"],
+    "subject": "公网IP变化通知: www.linuxx.asia",
+
+    "useTLS465": false
+  }
+}
+

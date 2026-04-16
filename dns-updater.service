@@ -1,0 +1,24 @@
+[Unit]
+Description=Dynamic DNS updater for AliDNS
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/dns-updater -config /etc/dns-updater/config.json
+Restart=on-failure
+RestartSec=5s
+
+# 建议：状态文件放到 /var/lib/dns-updater/ 下
+StateDirectory=dns-updater
+
+# 安全加固（可按需调整）
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/tmp
+
+[Install]
+WantedBy=multi-user.target
+
